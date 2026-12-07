@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        nodejs 'NodeJS'
-    }
-
     stages {
 
         stage('Checkout') {
@@ -39,17 +35,13 @@ pipeline {
 
         stage('Backend Docker Build') {
             steps {
-                sh '''
-                    docker build -t nutriflow-backend:v1 ./backend
-                '''
+                sh 'docker build -t nutriflow-backend:v1 ./backend'
             }
         }
 
         stage('Frontend Docker Build') {
             steps {
-                sh '''
-                    docker build -t nutriflow-frontend:v1 ./frontend
-                '''
+                sh 'docker build -t nutriflow-frontend:v1 ./frontend'
             }
         }
     }
