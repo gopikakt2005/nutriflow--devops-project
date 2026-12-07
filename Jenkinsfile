@@ -20,10 +20,13 @@ pipeline {
             steps {
                 withSonarQubeEnv('NutriFlow-SonarQube') {
                     script {
-                        def scannerHome = tool 'SonarScanner'
+                        def scannerHome = tool(
+                            name: 'SonarScanner',
+                            type: 'hudson.plugins.sonar.SonarRunnerInstallation'
+                        )
 
                         sh """
-                            \${scannerHome}/bin/sonar-scanner \
+                            ${scannerHome}/bin/sonar-scanner \
                             -Dsonar.projectKey=nutriflow \
                             -Dsonar.projectName=NutriFlow \
                             -Dsonar.sources=backend,frontend
