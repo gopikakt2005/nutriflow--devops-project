@@ -1,14 +1,17 @@
 pipeline {
     agent any
 
-    tools {
-        nodejs 'NodeJS'
-    }
-
     stages {
         stage('Checkout') {
             steps {
                 echo 'NutriFlow source code checked out'
+            }
+        }
+
+        stage('Node Version') {
+            steps {
+                sh 'node --version'
+                sh 'npm --version'
             }
         }
 
@@ -18,19 +21,32 @@ pipeline {
                     sh '''
                         sonar-scanner \
                         -Dsonar.projectKey=nutriflow \
+                        -Dsonar.projectName=NutriFlow \
                         -Dsonar.sources=backend,frontend
                     '''
                 }
             }
         }
 
-        stage('Docker Build') {
+        stage('Backend Docker Build') {
             steps {
-                sh '''
-                    docker build -t nutriflow-backend:v1 ./backend
-                    docker build -t nutriflow-frontend:v1 ./frontend
-                '''
+                sh 'docker build -t nutriflow-backend:v1 ./backend'
             }
+        }
+
+        stage('Frontend Docker Build') {
+            steps {
+                sh 'docker build -t nutriflow-frontend:v1 ./frontend'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'NutriFlow pipeline completed successfully!'
+        }
+        failure {
+            echo 'NutriFlow pipeline failed. Check Console Output.'
         }
     }
 }
