@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nutriflow-backend
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nutriflow-backend
+  template:
+    metadata:
+      labels:
+        app: nutriflow-backend
+    spec:
+      containers:
+        - name: backend
+          image: 265183279684.dkr.ecr.us-east-1.amazonaws.com/nutriflow-backend:v1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
