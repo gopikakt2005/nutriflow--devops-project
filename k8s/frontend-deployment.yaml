@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: 265183279684.dkr.ecr.us-east-1.amazonaws.com/nutriflow-frontend:v1
+          image: 458096529061.dkr.ecr.us-east-1.amazonaws.com/nutriflow-frontend:v2
           imagePullPolicy: Always
           ports:
-            - containerPort: 80
+            - containerPort: 5173
